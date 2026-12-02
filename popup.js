@@ -305,6 +305,7 @@ chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
       if (extractISSN(issn)) {
         issn = extractISSN(issn)[0];
         document.getElementById("search-box").value = issn;
+        umamiSend('consulta', { origem: 'selecao', issn: issn });
         consultaQualis(issn);
         consultaQualisV2(issn);
       } else {
@@ -515,6 +516,7 @@ document.addEventListener('DOMContentLoaded', function () {
       //document.getElementById('avisoMsgOnOff').style.display = 'none';
       document.getElementById('search-box').value = issn;
     } else {
+      umamiSend('consulta', { origem: 'busca', issn: issn.toUpperCase().trim() });
       consultaQualis(issn);
       consultaQualisV2(issn);
     }
